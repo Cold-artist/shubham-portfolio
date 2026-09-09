@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useId } from "react";
-import { useScroll, useSpring } from "motion/react";
+import { useScroll, useSpring, useMotionValue } from "motion/react";
 
 export default function PaperPlaneJourney() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,11 +30,21 @@ export default function PaperPlaneJourney() {
     }
   }, []);
 
-  // Track window scroll progress across the portfolio page
-  const { scrollYProgress } = useScroll();
+  // Track raw scrollY to bind flight progression specifically to the Hero -> About transition zone
+  const { scrollY } = useScroll();
+  const rawProgress = useMotionValue(0);
+
+  useEffect(() => {
+    const unsub = scrollY.on("change", (latestY) => {
+      const threshold = typeof window !== "undefined" ? window.innerHeight * 0.9 : 800;
+      const p = Math.min(1, Math.max(0, latestY / threshold));
+      rawProgress.set(p);
+    });
+    return () => unsub();
+  }, [scrollY, rawProgress]);
 
   // Responsive spring physics: tightly tracks scroll with smooth organic gliding
-  const smoothProgress = useSpring(scrollYProgress, {
+  const smoothProgress = useSpring(rawProgress, {
     stiffness: 85,
     damping: 26,
     restDelta: 0.0005,
@@ -48,11 +58,11 @@ export default function PaperPlaneJourney() {
       const totalLen = path.getTotalLength();
       setTotalPathLength(totalLen);
 
-      // Map scroll progress across the Hero -> About transition zone:
-      // 0.00 - 0.02: Hero only (plane hidden off-screen left)
-      // 0.02 - 0.90: Complete flight path across the sky
-      // 0.90 - 1.00: Plane stays resting at the final downward position (never disappears)
-      const clampedProgress = Math.max(0, Math.min(1, (latest - 0.02) / 0.88));
+      // Map progress:
+      // 0.00 - 0.03: Hero only (plane hidden off-screen left)
+      // 0.03 - 0.95: Complete flight path across the sky
+      // 0.95 - 1.00+: Plane stays resting at the final downward position (never disappears)
+      const clampedProgress = Math.max(0, Math.min(1, (latest - 0.03) / 0.92));
       const currentDist = clampedProgress * totalLen;
       setTrailLength(currentDist);
 
@@ -68,12 +78,12 @@ export default function PaperPlaneJourney() {
       const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
 
       // Opacity:
-      // - 0 at top of Hero (latest < 0.02)
+      // - 0 at top of Hero (latest < 0.03)
       // - 1.0 throughout the entire flight path
       // - Dips subtly to ~0.72 when passing across the middle text region (never disappears)
       // - Stays at 1.0 fully visible at the final stopping point!
       let opacity = 1.0;
-      if (latest < 0.02) {
+      if (latest < 0.03) {
         opacity = 0;
       } else if (clampedProgress >= 0.45 && clampedProgress <= 0.65) {
         const textMid = 0.55;
