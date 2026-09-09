@@ -2,6 +2,9 @@
 
 import { useRef } from "react";
 import { useScroll, useSpring, useTransform, motion } from "motion/react";
+import Project01Jams from "./Project01Jams";
+import Project02Retail from "./Project02Retail";
+import Project03Gehu from "./Project03Gehu";
 
 // Exact yellow color token established in the Hero section (BUILDS / CODES / SOLVES)
 const HERO_YELLOW = "#FFBE18";
@@ -74,7 +77,11 @@ export default function ProjectsSection() {
       <div
         className="relative w-full min-h-screen"
         style={{ backgroundColor: HERO_YELLOW }}
-      />
+      >
+        <Project01Jams />
+        <Project02Retail />
+        <Project03Gehu />
+      </div>
     </div>
   );
 }

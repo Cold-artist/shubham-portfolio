@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import DotMatrixIntro from "@/components/intro/DotMatrixIntro";
-import WelcomeTransition from "@/components/intro/WelcomeTransition";
+import PacmanIntro from "@/components/intro/PacmanIntro";
 import { CloudShader } from "@/components/ui/cloud-shader";
 import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
@@ -10,8 +9,8 @@ import PaperPlaneJourney from "@/components/about/PaperPlaneJourney";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 
 export default function Home() {
-  // Stages: "runner_intro" -> "welcome_transition" -> "portfolio"
-  const [stage, setStage] = useState<"runner_intro" | "welcome_transition" | "portfolio">("runner_intro");
+  // Stages: "intro" -> "portfolio"
+  const [stage, setStage] = useState<"intro" | "portfolio">("intro");
   const [sequenceKey] = useState(0);
 
   // Guarantee that initial page load and refresh always start at the TOP / Hero
@@ -33,18 +32,10 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-black text-white select-none overflow-x-hidden">
-      {/* 1. Dot-Matrix Runner & Pipe Intro (Untouched) */}
-      {stage === "runner_intro" && (
-        <DotMatrixIntro
-          key={`dot-${sequenceKey}`}
-          onFinish={() => setStage("welcome_transition")}
-        />
-      )}
-
-      {/* 2. Welcome Language Transition (Untouched) */}
-      {stage === "welcome_transition" && (
-        <WelcomeTransition
-          key={`welcome-${sequenceKey}`}
+      {/* 1. Pac-Man Minimal Geometric Intro */}
+      {stage === "intro" && (
+        <PacmanIntro
+          key={`pacman-${sequenceKey}`}
           onFinish={() => setStage("portfolio")}
         />
       )}
