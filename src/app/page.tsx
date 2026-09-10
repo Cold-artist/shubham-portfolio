@@ -7,6 +7,7 @@ import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
 import PaperPlaneJourney from "@/components/about/PaperPlaneJourney";
 import ProjectsSection from "@/components/projects/ProjectsSection";
+import FinalSection from "@/components/final/FinalSection";
 
 export default function Home() {
   // Stages: "intro" -> "portfolio"
@@ -40,7 +41,7 @@ export default function Home() {
         />
       )}
 
-      {/* 3. Main Portfolio Journey with Continuous Cloud Shader Sky + Hero + About + Projects */}
+      {/* 3. Main Portfolio Journey with Continuous Cloud Shader Sky + Hero + About + Projects + Final Page */}
       <div
         className={`transition-opacity duration-1000 ease-out w-full ${
           stage === "portfolio" ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -58,12 +59,13 @@ export default function Home() {
           />
         </div>
 
-        {/* Scroll-Driven Content Flow: Hero (top fold) -> PaperPlaneJourney -> About (middle fold) -> Projects (bottom fold) */}
+        {/* Scroll-Driven Content Flow: Hero (top fold) -> PaperPlaneJourney -> About (middle fold) -> Projects -> Final Page */}
         <div className="relative z-10 w-full">
           <HeroSection />
           {stage === "portfolio" && <PaperPlaneJourney />}
           <AboutSection />
           <ProjectsSection />
+          <FinalSection />
         </div>
       </div>
     </main>

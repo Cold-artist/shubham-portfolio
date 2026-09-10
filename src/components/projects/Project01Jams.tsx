@@ -1,16 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { 
-  ShieldCheck, 
-  HeartHandshake, 
-  Stethoscope, 
-  Activity, 
-  ChevronRight, 
-  ShoppingBag, 
-  Clock, 
-  CheckCircle2 
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 export default function Project01Jams() {
   return (
@@ -67,155 +59,16 @@ export default function Project01Jams() {
               <div className="w-12 hidden sm:block" />
             </div>
 
-            {/* JAMS Homecare Digital Platform Interface Surface */}
-            <div className="w-full rounded-b-xl sm:rounded-b-2xl bg-[#FAFAF9] text-slate-900 overflow-hidden font-display-sans border-t-0 border border-slate-200/60 shadow-inner">
-              
-              {/* In-App Navigation Bar */}
-              <div className="w-full px-5 sm:px-8 py-3.5 sm:py-4 bg-white border-b border-slate-100 flex items-center justify-between">
-                <div className="flex items-center gap-6">
-                  {/* Brand Logo */}
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#0F172A] flex items-center justify-center text-white font-bold text-xs shadow-sm">
-                      <HeartHandshake className="w-4 h-4 text-[#FFBE18]" />
-                    </div>
-                    <div className="flex flex-col leading-none">
-                      <span className="font-bold tracking-tight text-sm text-[#0F172A]">JAMS</span>
-                      <span className="text-[9px] font-semibold text-slate-500 tracking-wider">HOMECARE</span>
-                    </div>
-                  </div>
-
-                  {/* Navigation Links */}
-                  <div className="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
-                    <span className="text-slate-900 font-semibold cursor-pointer">Services</span>
-                    <span className="hover:text-slate-900 cursor-pointer">Medical Equipment</span>
-                    <span className="hover:text-slate-900 cursor-pointer">Caregivers</span>
-                    <span className="hover:text-slate-900 cursor-pointer">About</span>
-                  </div>
-                </div>
-
-                {/* Right Action Button */}
-                <div className="flex items-center gap-3">
-                  <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200/60">
-                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>24/7 Support</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-semibold shadow-sm cursor-pointer hover:bg-slate-800 transition-colors">
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Book Care</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* In-App Hero Section */}
-              <div className="px-5 sm:px-8 md:px-10 py-7 sm:py-10 bg-gradient-to-b from-white to-[#F8FAFC] border-b border-slate-100">
-                <div className="max-w-3xl">
-                  {/* Badge */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-semibold text-amber-900 mb-3 sm:mb-4">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFBE18]" />
-                    <span>Certified In-Home Healthcare & Medical Equipment</span>
-                  </div>
-
-                  {/* Hero Headline */}
-                  <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-hero-serif font-semibold text-[#0F172A] tracking-tight leading-[1.2] mb-3">
-                    Personalized healthcare assistance and verified equipment delivered to your home.
-                  </h3>
-
-                  {/* Subtext */}
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mb-5 sm:mb-6">
-                    A comprehensive full-stack ecosystem connecting families with licensed caregivers, verified medical devices, and seamless online scheduling.
-                  </p>
-
-                  {/* Action Badges & Features */}
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium text-slate-700">
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Verified Professionals</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
-                      <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Doctor-Led Care</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
-                      <Activity className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Instant Vital Tracking</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* In-App Showcase Grid: Core Care Services & E-Commerce */}
-              <div className="p-5 sm:p-8 bg-[#FAFAF9]">
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono-meta">
-                    Featured Services & Medical Gear
-                  </span>
-                  <span className="text-xs font-semibold text-slate-500 flex items-center gap-1 hover:text-slate-900 cursor-pointer">
-                    View Catalog <ChevronRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                  
-                  {/* Service Card 1 */}
-                  <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-                    <div>
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
-                        <HeartHandshake className="w-4 h-4" />
-                      </div>
-                      <h4 className="text-sm font-bold text-slate-900 mb-1">Elderly & Palliative Care</h4>
-                      <p className="text-xs text-slate-500 leading-normal">
-                        24/7 compassionate support, daily living assistance & companionship.
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">Custom Plans</span>
-                      <span className="text-emerald-700 font-medium flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Available
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Service Card 2 */}
-                  <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-                    <div>
-                      <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
-                        <Stethoscope className="w-4 h-4" />
-                      </div>
-                      <h4 className="text-sm font-bold text-slate-900 mb-1">Professional Nursing</h4>
-                      <p className="text-xs text-slate-500 leading-normal">
-                        Post-operative recovery, injections, wound dressing & vitals monitoring.
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">Licensed Staff</span>
-                      <span className="text-emerald-700 font-medium flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Certified
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Service Card 3 */}
-                  <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-                    <div>
-                      <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                        <ShoppingBag className="w-4 h-4" />
-                      </div>
-                      <h4 className="text-sm font-bold text-slate-900 mb-1">Medical Equipment Rental</h4>
-                      <p className="text-xs text-slate-500 leading-normal">
-                        Hospital beds, oxygen concentrators, wheelchairs & vital monitors.
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">Home Delivery</span>
-                      <span className="text-emerald-700 font-medium flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> In Stock
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
+            {/* JAMS Homecare Digital Platform Image Presentation */}
+            <div className="w-full rounded-b-xl sm:rounded-b-2xl bg-[#FAFAF9] overflow-hidden border-t-0 border border-slate-200/60 shadow-inner">
+              <Image
+                src="/projects/jamshomecare.png"
+                alt="JAMS Homecare Platform"
+                width={1845}
+                height={980}
+                className="w-full h-auto object-cover block"
+                priority
+              />
             </div>
           </div>
         </motion.div>
@@ -247,6 +100,28 @@ export default function Project01Jams() {
               PYTHON · FLASK · POSTGRESQL · CLOUDINARY · RAZORPAY · RENDER
             </span>
           </div>
+        </motion.div>
+
+        {/* ------------------------------------------------------------- */}
+        {/* MINIMAL EDITORIAL CTA BUTTON                                  */}
+        {/* Tactile, physical press feel in high-contrast deep slate      */}
+        {/* ------------------------------------------------------------- */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full mt-8 sm:mt-10 flex items-center justify-start"
+        >
+          <a
+            href="https://jams-homecare.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F172A] text-white font-mono-meta text-xs font-bold tracking-[0.18em] uppercase transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#1E293B] hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.35)] active:translate-y-0 active:scale-[0.98] active:shadow-sm cursor-pointer"
+          >
+            <span>VISIT SITE</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#FFBE18] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </motion.div>
 
       </div>

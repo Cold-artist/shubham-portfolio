@@ -53,7 +53,7 @@ export default function HeroSection() {
 
           {/* Navigation Links */}
           <div className="hidden sm:flex items-center gap-5 font-display-sans font-medium text-white/90">
-            <a href="#work" className="hover:text-white transition-colors">
+            <a href="#projects" className="hover:text-white transition-colors">
               Work
             </a>
             <a href="#about" className="hover:text-white transition-colors">
@@ -66,7 +66,9 @@ export default function HeroSection() {
 
           {/* Contact Button */}
           <a
-            href="mailto:shubhamsati333@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=shubhamsati333@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-semibold text-xs shadow hover:bg-white/90 active:scale-95 transition-all"
           >
             <Mail className="w-3.5 h-3.5 text-slate-900" />
@@ -131,16 +133,9 @@ export default function HeroSection() {
       </main>
 
       {/* ------------------------------------------------------------- */}
-      {/* BOTTOM FOOTER METADATA                                        */}
+      {/* BOTTOM SPACER / CLEAN HERO BASE                               */}
       {/* ------------------------------------------------------------- */}
-      <footer className="w-full flex justify-between items-end text-xs font-mono-meta tracking-widest text-white/70 z-20">
-        <div className="lg:pl-16">
-          <span>PORTFOLIO // 2026</span>
-        </div>
-        <div className="hidden sm:block text-right">
-          <span>CREATIVE ENGINEER & ARCHITECT</span>
-        </div>
-      </footer>
+      <div className="w-full pb-4 z-20" />
     </div>
   );
 }
